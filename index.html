@@ -443,6 +443,15 @@ tr.selected{background:var(--blue-bg)!important;}
 .pr-stav.err{background:var(--red-bg);color:var(--red);}
 .pr-stav ul{margin:6px 0 0;padding-left:18px;}
 .finp.pr-nejiste{border-color:var(--orange)!important;box-shadow:0 0 0 3px var(--orange-bg);}
+.hd-prilohy{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px;}
+.hd-priloha{cursor:pointer;font:inherit;font-size:13px;}
+.hd-priloha:hover{border-color:var(--blue);color:var(--blue);}
+.hd-znovu{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:13px;color:var(--text2);}
+.zh-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;padding:10px 12px;border:1px solid var(--border);border-radius:8px;background:var(--panel);cursor:pointer;margin-bottom:6px;font:inherit;color:var(--text);}
+.zh-row:hover{border-color:var(--blue);background:var(--blue-bg);}
+.zh-main{flex:1;min-width:0;}
+.zh-sub{font-weight:700;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.zh-meta{font-size:12px;color:var(--text2);margin-top:2px;}
 .hd-dokoncit{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;padding:10px 12px;border-radius:8px;background:var(--orange-bg);font-size:14px;font-weight:600;}
 .kc-stav{font-size:14px;color:var(--blue);font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px;}
 .zm-hledat{margin:0 16px 10px;}
@@ -893,6 +902,7 @@ select.finp{cursor:pointer;}
           </div>
 
           <div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+            <button class="btn btn-out" onclick="otevriVyberZHistorie()">&#128194; Vložit e-mail z historie</button>
             <button class="btn btn-out" onclick="ulozKoncept()">&#128190; Uložit koncept</button>
             <button class="btn btn-out" onclick="sendTestEmail()" style="border-color:var(--cyan);color:var(--cyan);">🔍 Kontrolní e-mail</button>
             <button class="btn btn-blue" id="btn-send-email" onclick="sendEmail()">&#9658; Odeslat všem</button>
@@ -1210,6 +1220,20 @@ select.finp{cursor:pointer;}
 </div>
 
       
+
+<!-- VYBER E-MAILU Z HISTORIE -->
+<div class="modal-bg" id="zh-modal" onclick="if(event.target===this)this.classList.remove('show')">
+  <div class="modal" style="max-width:620px">
+    <div class="modal-h">
+      <span class="modal-t">Vložit e-mail z historie</span>
+      <button class="btn btn-out btn-sm" onclick="document.getElementById('zh-modal').classList.remove('show')">&#10005;</button>
+    </div>
+    <div class="modal-b">
+      <div style="font-size:14px;color:var(--text2);margin-bottom:12px;">Vyberte odeslaný e-mail (posledních 12 měsíců). Předmět, text i přílohy se vloží do formuláře – před odesláním je můžete upravit.</div>
+      <div id="zh-list"><div class="hist-empty">Načítám…</div></div>
+    </div>
+  </div>
+</div>
 
 <!-- PRISPEVKY EDIT MODAL -->
 <div class="modal-bg" id="pris-edit-modal" onclick="if(event.target===this)this.classList.remove('show')">
@@ -1885,7 +1909,7 @@ function loadZpravy(kanal){
 function nactiDetailZpravy(id, det){
   var box=det.querySelector(".hist-detail");
   if(box.dataset.nacteno) return;
-  sbFetch("zpravy?id=eq."+id+"&select=predmet,text,prijemci,kanal,skupina,pocet_odeslano,pocet_prijemcu")
+  sbFetch("zpravy?id=eq."+id+"&select=predmet,text,prijemci,kanal,skupina,pocet_odeslano,pocet_prijemcu,prilohy")
     .then(function(r){ return r.json(); })
     .then(function(d){
       var z=d[0]; if(!z){ box.innerHTML='<div class="hist-empty">Zpráva nenalezena.</div>'; return; }
@@ -1900,12 +1924,18 @@ function nactiDetailZpravy(id, det){
       box.innerHTML=
         (z.kanal==="email"&&z.predmet?'<div class="hd-lbl">Předmět</div><div class="hd-predmet">'+escHtml(z.predmet)+'</div>':'')+
         '<div class="hd-lbl">Text zprávy</div><div class="hd-text">'+escHtml(z.text||"")+'</div>'+
+        (z.kanal==="email" && (z.prilohy||[]).length ? '<div class="hd-lbl">Přílohy</div><div class="hd-prilohy">'+z.prilohy.map(function(a){
+          return a.path ? '<button type="button" class="att-chip hd-priloha" data-path="'+escHtml(a.path)+'" data-name="'+escHtml(a.name||"")+'" onclick="stahniPrilohu(this.dataset.path,this.dataset.name)" title="Otevřít / stáhnout">&#128206; '+escHtml(a.name||"příloha")+'</button>'
+                        : '<span class="att-chip">&#128206; '+escHtml(a.name||"příloha")+'</span>';
+        }).join("")+'</div>' : '')+
         '<div class="hd-lbl">Komu</div><div class="hd-komu"><b>'+escHtml(z.skupina||"—")+'</b> · odesláno '+z.pocet_odeslano+' z '+z.pocet_prijemcu+'</div>'+
         (rucne && vypsat.length ? '<div class="hd-lbl">Vybraní příjemci</div>'+stitky(vypsat) : '')+
         (!rucne && vypsat.length ? '<div class="hd-lbl">Nepodařilo se doručit ('+vypsat.length+')</div>'+stitky(vypsat) : '')+
         (z.kanal==="email" && z.pocet_odeslano<z.pocet_prijemcu ?
           '<div class="hd-dokoncit"><span>Rozesílka nebyla dokončena – zbývá '+(z.pocet_prijemcu-z.pocet_odeslano)+' příjemců.</span>'+
-          '<button class="btn btn-blue btn-sm" onclick="dokoncitOdeslani('+id+')">Dokončit odeslání</button></div>' : '');
+          '<button class="btn btn-blue btn-sm" onclick="dokoncitOdeslani('+id+')">Dokončit odeslání</button></div>' : '')+
+        (z.kanal==="email" && !isGuest() ? '<div class="hd-znovu"><button class="btn btn-out btn-sm" onclick="vlozZHistorie('+id+')">&#8634; Použít znovu</button>'+
+          '<span>Předmět, text i přílohy se vloží do e-mailu nahoře – příjemci zůstanou, jak jsou vybraní.</span></div>' : '');
     }).catch(function(){ box.innerHTML='<div class="hist-empty">Detail se nepodařilo načíst.</div>'; });
 }
 
@@ -4483,7 +4513,12 @@ function smazKoncept(id){
     var cesty=((Array.isArray(d)&&d[0]&&d[0].prilohy)||[]).map(function(a){ return a.path; }).filter(Boolean);
     return sbFetch("email_koncepty?id=eq."+id, {method:"DELETE"}).then(function(r){
       if(!r.ok) throw new Error("HTTP "+r.status);
-      if(cesty.length) sbAuth.storage.from("prilohy").remove(cesty);
+      // soubory, které patří i k odeslanému e-mailu v historii, se nemažou
+      if(cesty.length) fetchAllRows("zpravy?kanal=eq.email&select=prilohy").then(function(zz){
+        var vHistorii={}; (zz||[]).forEach(function(z){ (z.prilohy||[]).forEach(function(a){ if(a.path) vHistorii[a.path]=1; }); });
+        var smazat=cesty.filter(function(c){ return !vHistorii[c]; });
+        if(smazat.length) sbAuth.storage.from("prilohy").remove(smazat);
+      }).catch(function(){});
       if(konceptId===id){
         // otevřený koncept: text zůstane, smazané přílohy z formuláře zmizí
         konceptId=null;
@@ -4493,6 +4528,86 @@ function smazKoncept(id){
       nactiKoncepty(); showSuccess("Koncept smazán.");
     });
   }).catch(function(e){ showError("Koncept se nepodařilo smazat. "+e.message); });
+}
+
+// ===== E-MAIL Z HISTORIE (poslat znovu) =====
+// Přílohy odeslaných e-mailů zůstávají v úložišti 12 měsíců (serverový úklid je hlídá).
+var ZH_DNI=365;
+function otevriVyberZHistorie(){
+  if(checkGuest("Nemáte oprávnění odesílat e-maily.")) return;
+  var el=document.getElementById("zh-list");
+  el.innerHTML='<div class="hist-empty">Načítám…</div>';
+  document.getElementById("zh-modal").classList.add("show");
+  var od=new Date(Date.now()-ZH_DNI*864e5).toISOString();
+  sbFetch("zpravy?kanal=eq.email&created_at=gte."+encodeURIComponent(od)+"&select=id,created_at,predmet,skupina,pocet_odeslano,prilohy&order=created_at.desc&limit=200")
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if(!Array.isArray(d)||!d.length){ el.innerHTML='<div class="hist-empty">Za posledních 12 měsíců nebyl odeslán žádný e-mail.</div>'; return; }
+      el.innerHTML=d.map(function(z){
+        var dt=new Date(z.created_at), pr=(z.prilohy||[]);
+        return '<button type="button" class="zh-row" onclick="vlozZHistorie('+z.id+')"><div class="zh-main">'+
+          '<div class="zh-sub">'+escHtml(z.predmet||"(bez předmětu)")+'</div>'+
+          '<div class="zh-meta">'+dt.toLocaleDateString("cs-CZ")+' · komu: '+escHtml(z.skupina||"—")+' · odesláno '+z.pocet_odeslano+
+          (pr.length?' · &#128206; '+pr.length+' '+plural(pr.length,"příloha","přílohy","příloh"):'')+'</div></div>'+
+          '<span class="bdg bdg-gray">Vložit</span></button>';
+      }).join("");
+    }).catch(function(){ el.innerHTML='<div class="hist-empty">Historii se nepodařilo načíst.</div>'; });
+}
+
+// Text e-mailu bez podpisu: uložená zpráva = <div …>text</div> + podpis (podpis se při odeslání přidá znovu)
+function textZpravyBezPodpisu(z){
+  if(z.html){
+    var box=document.createElement("div"); box.innerHTML=z.html;
+    var prvni=box.firstElementChild;
+    if(prvni && prvni.tagName==="DIV" && /font-family/i.test(prvni.getAttribute("style")||"")) return prvni.innerHTML;
+  }
+  return escHtml(z.text||"").replace(/\n/g,"<br>");
+}
+
+// Které přílohy ještě existují v úložišti (a jak jsou velké)
+function overPrilohy(prilohy){
+  return Promise.all((prilohy||[]).filter(function(a){ return a && a.path; }).map(function(a){
+    var i=a.path.lastIndexOf("/"), slozka=a.path.slice(0,i), soubor=a.path.slice(i+1);
+    return sbAuth.storage.from("prilohy").list(slozka, {search:soubor, limit:5}).then(function(res){
+      var o=(res.data||[]).find(function(x){ return x.name===soubor; });
+      return o ? {name:a.name, path:a.path, size:(o.metadata&&o.metadata.size)||0} : {name:a.name, chybi:true};
+    }).catch(function(){ return {name:a.name, chybi:true}; });
+  }));
+}
+
+function vlozZHistorie(id){
+  if(checkGuest("Nemáte oprávnění odesílat e-maily.")) return;
+  if(window._emailInProgress){ showError("Počkejte, až odesílání skončí."); return; }
+  (emailJePrazdny() ? Promise.resolve(true)
+    : potvrd("Vložit e-mail z historie? Rozepsaný text, předmět a přílohy ve formuláři se nahradí.", "Vložit", "Zrušit"))
+  .then(function(ok){
+    if(!ok) return;
+    return sbFetch("zpravy?id=eq."+id+"&select=predmet,text,html,prilohy").then(function(r){ return r.json(); }).then(function(d){
+      var z=Array.isArray(d)&&d[0]; if(!z){ showError("Zpráva nenalezena."); return; }
+      return overPrilohy(z.prilohy).then(function(pr){
+        var ok=pr.filter(function(a){ return !a.chybi; }), chybi=pr.filter(function(a){ return a.chybi; });
+        konceptId=null;  // nový e-mail, ne úprava konceptu
+        switchPage("email");
+        document.getElementById("email-sub").value=z.predmet||"";
+        document.getElementById("email-editor").innerHTML=textZpravyBezPodpisu(z);
+        emailAttachments=ok; renderAttachments();
+        updateEmailRcpt(); zobrazStavKonceptu();
+        document.getElementById("zh-modal").classList.remove("show");
+        if(chybi.length) showError("Vloženo, ale "+chybi.length+" "+plural(chybi.length,"příloha už není","přílohy už nejsou","příloh už není")+" k dispozici (smazány úklidem): "+chybi.map(function(a){ return a.name; }).join(", ")+". Případně je přidejte znovu.");
+        else showSuccess("E-mail vložen. Zkontrolujte příjemce a odešlete.");
+        var ed=document.getElementById("email-sub"); if(ed && ed.scrollIntoView) ed.scrollIntoView({block:"center"});
+      });
+    });
+  }).catch(function(){ showError("E-mail z historie se nepodařilo vložit."); });
+}
+
+// Otevřít / stáhnout přílohu odeslaného e-mailu (dočasný odkaz na 5 minut)
+function stahniPrilohu(path, nazev){
+  var okno=window.open("", "_blank");
+  sbAuth.storage.from("prilohy").createSignedUrl(path, 300).then(function(res){
+    if(res.error || !res.data){ if(okno) okno.close(); showError("Příloha „"+(nazev||"")+"“ už není k dispozici."); return; }
+    if(okno) okno.location.href=res.data.signedUrl; else window.location.href=res.data.signedUrl;
+  }).catch(function(){ if(okno) okno.close(); showError("Přílohu se nepodařilo otevřít."); });
 }
 
 function novyEmail(){
