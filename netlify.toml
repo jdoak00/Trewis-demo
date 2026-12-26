@@ -1,2 +1,13 @@
-[build]
-  functions = "netlify/functions"
+# Ochranne hlavicky webu
+#  - Content-Security-Policy: odkud smi stranka nacitat skripty a kam smi posilat data
+#    (pri zmene adresy Supabase nebo pridani knihovny je potreba upravit i tady;
+#    'unsafe-eval' potrebuje prevod fotek z iPhonu - knihovna heic2any)
+#  - X-Frame-Options / frame-ancestors: aplikaci nejde vlozit do ciziho webu
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdnjs.cloudflare.com https://cdn.sheetjs.com https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://miccgcwqiewslmpcljrb.supabase.co https://ovthiytacdmbxjxtmqle.supabase.co; worker-src 'self' blob:; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(self), microphone=(), geolocation=(), payment=()"

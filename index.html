@@ -533,24 +533,6 @@ select.finp{cursor:pointer;}
 @media (max-width:640px){ .imp-volby,.imp-sum{grid-template-columns:1fr;} .imp-mesice{grid-template-columns:repeat(3,1fr);} }
 
 /* DIGITÁLNÍ KARTA */
-.dcard-wrap{background:var(--panel);border-radius:var(--r-xl);width:400px;max-width:100%;box-shadow:var(--sh-lg);overflow:hidden;}
-.dcard-header{background:var(--sidebar);padding:12px 16px;display:flex;align-items:center;justify-content:space-between;}
-.dcard-header h3{color:#fff;font-size:14px;font-weight:700;}
-.dcard-header .btn-out{background:transparent;}
-.dcard{background:linear-gradient(135deg,#0d1f3c,#123566 60%,#0d1f3c);padding:22px;position:relative;overflow:hidden;}
-.dcard::after{content:'';position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;
-  background:radial-gradient(circle,rgba(0,237,223,.25),transparent 70%);}
-.dcard-logo img{height:36px;object-fit:contain;margin-bottom:14px;display:block;}
-.dcard-name{font-size:22px;font-weight:800;color:#fff;margin-bottom:2px;}
-.dcard-os{font-size:13px;color:rgba(255,255,255,.6);margin-bottom:12px;}
-.dcard-meta{display:flex;gap:16px;margin-bottom:16px;flex-wrap:wrap;}
-.dcard-meta-item .dm-lbl{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:rgba(255,255,255,.5);font-weight:700;margin-bottom:2px;}
-.dcard-meta-item .dm-val{font-size:13px;color:rgba(255,255,255,.9);font-weight:600;}
-.dcard-qr{background:#fff;border-radius:8px;padding:8px;display:inline-block;position:relative;z-index:1;}
-.dcard-qr img{display:block;border-radius:4px;}
-.dcard-foot{background:var(--sidebar);padding:8px 22px;display:flex;justify-content:space-between;}
-.dcard-foot span{color:var(--cyan);font-size:11px;font-weight:800;letter-spacing:.08em;}
-.dcard-actions{padding:12px 16px;display:flex;gap:6px;flex-wrap:wrap;border-top:1px solid var(--border);background:var(--panel2);}
 
 /* COMPOSE / FORMULÁŘE */
 .compose{background:var(--panel);border:1px solid var(--border);border-radius:var(--r);padding:18px;box-shadow:var(--sh);}
@@ -680,10 +662,10 @@ select.finp{cursor:pointer;}
 }
 </style>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js" integrity="sha384-+mbV2IY1Zk/X1p/nWllGySJSUN8uMs+gUAN10Or95UBH0fpj6GfKgPmgC5EXieXG" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js" integrity="sha384-bs/nf9FbdNouRbMiFcrcZfLXYPKiPaGVGplVbv7dLGECccEXDW+S3zjqSKR5ZEaD" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js" integrity="sha384-EnyY0/GSHQGSxSgMwaIPzSESbqoOLSexfnSMN2AP+39Ckmn92stwABZynq1JyzdT" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js" integrity="sha384-GFr3yTh5lJznCbZfpTtXnwboFsxqtTQoeTZCRHhE0579KrRmlCzen5AA8ohaB5ug" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png"/>
 <link rel="shortcut icon" href="/favicon.png"/>
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
@@ -1368,32 +1350,6 @@ select.finp{cursor:pointer;}
   </div>
 </div>
 
-<!-- DIGITAL CARD MODAL -->
-<div class="modal-bg" id="card-modal" onclick="closeCardModal(event)">
-  <div class="dcard-wrap">
-    <div class="dcard-header">
-      <h3>Digitální členská karta</h3>
-      <button class="btn btn-out btn-sm" style="color:#fff;border-color:rgba(255,255,255,.3)" onclick="closeCardModal()">&#10005;</button>
-    </div>
-    <div class="dcard">
-      
-      <div class="dcard-name" id="card-name"></div>
-      <div class="dcard-os" id="card-os"></div>
-      <div class="dcard-meta" id="card-meta"></div>
-      <div class="dcard-qr"><img id="card-qr" width="110" height="110" alt="QR kod"/></div>
-    </div>
-    <div class="dcard-foot">
-      <span>#ODBORY HYUNDAI</span>
-      <span id="card-since"></span>
-    </div>
-    <div class="dcard-actions">
-      <button class="btn btn-blue" id="btn-card-send" onclick="sendCardEmail()">&#9658; Odeslat na e-mail</button>
-      <button class="btn btn-out" style="font-size:13px">&#128179; Apple / Google Wallet</button>
-      <button class="btn btn-out" onclick="closeCardModal()">Zavřít</button>
-    </div>
-  </div>
-</div>
-
 <!-- TOAST -->
 <div class="toast" id="toast"></div>
 
@@ -1462,11 +1418,11 @@ function showCenterMsg(msg, type){
   if(type === "err"){
     el.style.background = "#dc2626";
     el.style.color = "#fff";
-    el.innerHTML = "&#10007; " + msg;
+    el.textContent = "✗ " + msg;
   } else {
     el.style.background = "#07fa70";
     el.style.color = "#1a2332";
-    el.innerHTML = "&#10003; " + msg;
+    el.textContent = "✓ " + msg;
   }
   el.style.display = "block";
   clearTimeout(el._t);
@@ -1949,7 +1905,20 @@ var LETTERS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
 // =====================================================================
 // KARTA CLENA (uprostred obrazovky)
 // =====================================================================
-function escHtml(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function escHtml(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;"); }
+// Ulozene HTML e-mailu (historie, koncepty) pred vlozenim do stranky: odstrani skripty, obsluhy udalosti a nebezpecne odkazy.
+// DOMParser nic nespousti ani nenacita, takze cisteni probehne driv, nez by se neco mohlo provest.
+function bezpecneHtml(html){
+  var d=new DOMParser().parseFromString(String(html||""),"text/html");
+  d.querySelectorAll("script,iframe,frame,object,embed,link,meta,base,form,svg,math,template,noscript").forEach(function(e){ e.remove(); });
+  d.querySelectorAll("*").forEach(function(e){
+    Array.from(e.attributes).forEach(function(a){
+      var n=a.name.toLowerCase(), v=a.value.replace(/[\u0000-\u0020]/g,"").toLowerCase();
+      if(n.indexOf("on")===0 || n==="srcdoc" || n==="formaction" || /^(javascript|vbscript):/.test(v) || (n==="href" && /^data:/.test(v))) e.removeAttribute(a.name);
+    });
+  });
+  return d.body.innerHTML;
+}
 function copyText(t){
   if(!t) return;
   (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ showToast("Zkopírováno: "+t,"ok"); })
@@ -2719,7 +2688,7 @@ function isNewMember(m){
   return !isNaN(d) && (Date.now()-d.getTime()) < 90*24*3600*1000 && d.getTime() <= Date.now();
 }
 function typBadge(m){
-  var b = m.typ==="Řádný člen" ? '<span class="bdg bdg-green">Ofiko</span>' : (m.typ==="Mateřská" ? '<span class="bdg bdg-materska">Mateřská</span>' : '<span class="bdg bdg-gray">'+typLabel(m.typ)+'</span>');
+  var b = m.typ==="Řádný člen" ? '<span class="bdg bdg-green">Ofiko</span>' : (m.typ==="Mateřská" ? '<span class="bdg bdg-materska">Mateřská</span>' : '<span class="bdg bdg-gray">'+escHtml(typLabel(m.typ))+'</span>');
   if(isNewMember(m)) b += ' <span class="bdg bdg-orange">Nový</span>';
   if(currentView==="neplatici" && dues && dues[m.osnum]){
     var miss=dues[m.osnum], names=miss.map(function(k){ return MESICE_SHORT[k-1]; }).join(", ");
@@ -2796,14 +2765,14 @@ function renderTable(){
       var typBdg=typBadge(m);
       html+='<div class="mcard" onclick="openDetail('+m.id+')">'+
         '<div class="mcard-top"><div style="display:flex;align-items:center;gap:10px">'+
-        '<div class="mav">'+av+'</div>'+
-        '<div><div class="mn">'+m.prijmeni+' '+m.jmeno+'</div>'+typBdg+'</div></div>'+
+        '<div class="mav">'+escHtml(av)+'</div>'+
+        '<div><div class="mn">'+escHtml(m.prijmeni)+' '+escHtml(m.jmeno)+'</div>'+typBdg+'</div></div>'+
         '<span style="color:var(--text3)">&#8250;</span></div>'+
         '<div class="mcard-info">'+
-        '<div><div class="mi-lbl">OS číslo</div><div class="mi-val">'+m.osnum+'</div></div>'+
-        '<div><div class="mi-lbl">Hala</div><div class="mi-val">'+m.oddeleni+'</div></div>'+
+        '<div><div class="mi-lbl">OS číslo</div><div class="mi-val">'+escHtml(m.osnum)+'</div></div>'+
+        '<div><div class="mi-lbl">Hala</div><div class="mi-val">'+escHtml(m.oddeleni)+'</div></div>'+
         '<div><div class="mi-lbl">Vstup</div><div class="mi-val">'+formatDate(m.datumVstupu)+'</div></div>'+
-        '<div><div class="mi-lbl">Směna</div><div class="mi-val">'+m.smena+'</div></div>'+
+        '<div><div class="mi-lbl">Směna</div><div class="mi-val">'+escHtml(m.smena)+'</div></div>'+
         '</div></div>';
     });
     html+='</div></td></tr>';
@@ -2825,7 +2794,7 @@ function renderTable(){
         var av=((m.jmeno[0]||"")+(m.prijmeni[0]||"")).toUpperCase();
         return '<tr onclick="openDetail('+m.id+')">'+
           '<td style="color:var(--text3);font-size:12px">'+((currentPage-1)*PAGE_SZ+i+1)+'</td>'+
-          '<td><div class="mc"><div class="mav">'+av+'</div><div><div class="mn">'+escHtml(m.prijmeni+' '+m.jmeno)+'</div></div></div></td>'+
+          '<td><div class="mc"><div class="mav">'+escHtml(av)+'</div><div><div class="mn">'+escHtml(m.prijmeni+' '+m.jmeno)+'</div></div></div></td>'+
           cols.map(function(c){ return '<td>'+(c.v?c.v(m):escHtml(c.t(m)||"—"))+'</td>'; }).join("")+
           '</tr>';
       }).join("");
@@ -2866,21 +2835,21 @@ function switchToEdit(){
   document.getElementById("dp-body").innerHTML=
     '<div class="dp-sec">Upravit údaje</div>'+
     '<div class="field-group"><div class="field-grid">'+
-    '<div><label class="lbl">Jméno</label><input class="finp" id="e-jmeno" value="'+m.jmeno+'"/></div>'+
-    '<div><label class="lbl">Příjmení</label><input class="finp" id="e-prijmeni" value="'+m.prijmeni+'"/></div>'+
-    '<div><label class="lbl">za svobodna</label><input class="finp" id="e-za-svobodna" value="'+(m.za_svobodna||'')+'"/></div>'+
-    '<div><label class="lbl">E-mail</label><input class="finp" id="e-email" value="'+m.email+'"/></div>'+
-    '<div><label class="lbl">Telefon</label><input class="finp" id="e-tel" value="'+m.telefon+'"/></div>'+
-    '<div class="field-span"><label class="lbl">Adresa</label><input class="finp" id="e-adresa" value="'+m.adresa+'"/></div>'+
-    '<div><label class="lbl">Osobní číslo</label><input class="finp" id="e-osnum" value="'+m.osnum+'"/></div>'+
+    '<div><label class="lbl">Jméno</label><input class="finp" id="e-jmeno" value="'+escHtml(m.jmeno)+'"/></div>'+
+    '<div><label class="lbl">Příjmení</label><input class="finp" id="e-prijmeni" value="'+escHtml(m.prijmeni)+'"/></div>'+
+    '<div><label class="lbl">za svobodna</label><input class="finp" id="e-za-svobodna" value="'+escHtml(m.za_svobodna)+'"/></div>'+
+    '<div><label class="lbl">E-mail</label><input class="finp" id="e-email" value="'+escHtml(m.email)+'"/></div>'+
+    '<div><label class="lbl">Telefon</label><input class="finp" id="e-tel" value="'+escHtml(m.telefon)+'"/></div>'+
+    '<div class="field-span"><label class="lbl">Adresa</label><input class="finp" id="e-adresa" value="'+escHtml(m.adresa)+'"/></div>'+
+    '<div><label class="lbl">Osobní číslo</label><input class="finp" id="e-osnum" value="'+escHtml(m.osnum)+'"/></div>'+
     '<div><label class="lbl">Datum vstupu</label><input class="finp" id="e-vstup" value="'+formatDateInput(m.datumVstupu)+'" readonly onclick="dpOpen(this)" style="cursor:pointer" data-iso-value="'+(m.datumVstupu||'')+'"/></div>'+
     '<div><label class="lbl">Typ členství</label><select class="finp" id="e-typ"><option'+(m.typ==="Řádný člen"?' selected':'')+' value="Řádný člen">Ofiko</option><option'+(m.typ==="Tajný člen"?' selected':'')+' value="Tajný člen">Tajný</option><option'+(m.typ==="Mateřská"?' selected':'')+' value="Mateřská">Mateřská</option></select></div>'+
     '<div><label class="lbl">Hala</label><select class="finp" id="e-odd">'+oddOpts+'</select></div>'+
-    '<div><label class="lbl">Linka</label><input class="finp" id="e-linka" value="'+m.linka+'"/></div>'+
+    '<div><label class="lbl">Linka</label><input class="finp" id="e-linka" value="'+escHtml(m.linka)+'"/></div>'+
     '<div><label class="lbl">Směna</label><select class="finp" id="e-smena">'+smenaOpts(m.smena)+'</select></div>'+
     '<div><label class="lbl">Vedoucí</label><select class="finp" id="e-vedouci">'+VEDOUCI_OPTS.map(function(v){ return '<option value="'+v+'"'+(m.vedouci===v?' selected':'')+'>'+( v||'— Není vedoucí —')+'</option>'; }).join('')+'</select></div>'+
     '<div><label class="lbl">Odbory</label><select class="finp" id="e-skupina">'+SKUPINA_OPTS.map(function(s){ return '<option value="'+s+'"'+(m.skupina===s?' selected':'')+'>'+( s||'— Není ve skupině —')+'</option>'; }).join('')+'</select></div>'+
-    '<div style="grid-column:1/-1"><label class="lbl">Poznámky</label><textarea class="finp" id="e-poznamky" rows="3" style="resize:vertical;">'+( m.poznamky||"")+"</textarea></div>"+
+    '<div style="grid-column:1/-1"><label class="lbl">Poznámky</label><textarea class="finp" id="e-poznamky" rows="3" style="resize:vertical;">'+escHtml(m.poznamky)+"</textarea></div>"+
     '</div></div>';
   document.getElementById("dp-foot").innerHTML=
     '<button class="btn btn-blue" onclick="saveEdit()">&#10003; Uložit</button>'+
@@ -3215,26 +3184,6 @@ function parseDate(s){
   return iso;
 }
 
-// CARD
-function openCardById(id){ detailMember=members.find(function(m){ return m.id===id; }); openCard(); }
-function openCard(){
-  var m=detailMember; if(!m) return;
-  document.getElementById("card-name").textContent=m.jmeno+" "+m.prijmeni;
-  document.getElementById("card-os").textContent="Osobní číslo: "+(m.osnum||"—");
-  document.getElementById("card-since").textContent="";
-  document.getElementById("card-meta").innerHTML=
-    '<div class="dcard-meta-item"><div class="dm-lbl">TYP ČLENSTVÍ</div><div class="dm-val">'+m.typ+'</div></div>'+
-    '<div class="dcard-meta-item"><div class="dm-lbl">ČLEN OD</div><div class="dm-val">'+formatDate(m.datumVstupu)+'</div></div>'+
-    '<div class="dcard-meta-item"><div class="dm-lbl">ODDĚLENÍ</div><div class="dm-val">'+m.oddeleni+'</div></div>';
-  var qrText="HMMC ODBORY|"+m.prijmeni+" "+m.jmeno+"|OS:"+m.osnum+"|"+m.typ;
-  document.getElementById("card-qr").src="https://api.qrserver.com/v1/create-qr-code/?size=110x110&data="+encodeURIComponent(qrText)+"&color=0d1f3c&bgcolor=ffffff&margin=4";
-  document.getElementById("btn-card-send").textContent="Odeslat na e-mail";
-  document.getElementById("btn-card-send").disabled=!m.email;
-  document.getElementById("card-modal").classList.add("show");
-}
-function closeCardModal(e){ if(!e||e.target===document.getElementById("card-modal")) document.getElementById("card-modal").classList.remove("show"); }
-function sendCardEmail(){ showToast("Karta odeslána na "+detailMember.email,"ok"); document.getElementById("btn-card-send").textContent="Odesláno!"; document.getElementById("btn-card-send").disabled=true; }
-
 
 // ===== PŘÍSPĚVKY =====
 var prispevkyData = {}; // {osobni_cislo: {1: castka, 2: castka, ...}}
@@ -3374,8 +3323,8 @@ function renderPrispevky(){
     var celkem = getPrisCelkem(m.osnum, PRIS_ALL_M);
     var dots = '';
     for(var i=1;i<=12;i++) dots += '<i class="'+((pd[i]||0)>0?'on':'')+'" title="'+MESICE_NAMES[i-1]+'"></i>';
-    return '<div class="pris-row'+(m.osnum===prisSelOsnum?' sel':'')+'" data-osnum="'+m.osnum+'" onclick="selectPris(this.dataset.osnum)">'+
-      '<div class="pr-main"><div class="pr-name">'+m.prijmeni+' '+m.jmeno+'</div><div class="pr-dots">'+dots+'</div></div>'+
+    return '<div class="pris-row'+(m.osnum===prisSelOsnum?' sel':'')+'" data-osnum="'+escHtml(m.osnum)+'" onclick="selectPris(this.dataset.osnum)">'+
+      '<div class="pr-main"><div class="pr-name">'+escHtml(m.prijmeni)+' '+escHtml(m.jmeno)+'</div><div class="pr-dots">'+dots+'</div></div>'+
       '<div class="pr-sum'+(celkem>0?'':' zero')+'">'+(celkem>0?fmtKc(celkem):'—')+
         (prisChybi[m.osnum]?'<span class="pr-chybi" title="Nezaplaceno: '+prisChybi[m.osnum].map(function(k){ return MESICE_NAMES[k-1]; }).join(', ')+'">chybí '+prisChybi[m.osnum].length+' měs.</span>':'')+'</div>'+
     '</div>';
@@ -3437,11 +3386,11 @@ function renderPrisDetail(){
   var celkemVse = hist ? Object.keys(hist).reduce(function(s,r){ return s+PRIS_ALL_M.reduce(function(a,i){ return a+(hist[r][i]||0); },0); },0) : null;
   box.innerHTML =
     '<div class="pd-head">'+
-      '<div style="min-width:0"><div class="pd-title">'+name+' <span class="pd-os">'+m.osnum+'</span></div>'+
-      '<div class="pd-sub">'+(sub||'&nbsp;')+'</div></div>'+
+      '<div style="min-width:0"><div class="pd-title">'+escHtml(name)+' <span class="pd-os">'+escHtml(m.osnum)+'</span></div>'+
+      '<div class="pd-sub">'+(escHtml(sub)||'&nbsp;')+'</div></div>'+
       '<div class="pd-actions">'+
-        '<button class="btn btn-out btn-sm" data-o="'+m.osnum+'" data-n="'+nEnc+'" onclick="exportClenPDF(this.dataset.o,decodeURIComponent(this.dataset.n))">PDF potvrzení</button>'+
-        '<button class="btn btn-blue btn-sm" data-o="'+m.osnum+'" data-n="'+nEnc+'" onclick="openPrisEdit(this.dataset.o,decodeURIComponent(this.dataset.n))" title="Přidat / upravit platbu">+ Platba</button>'+
+        '<button class="btn btn-out btn-sm" data-o="'+escHtml(m.osnum)+'" data-n="'+nEnc+'" onclick="exportClenPDF(this.dataset.o,decodeURIComponent(this.dataset.n))">PDF potvrzení</button>'+
+        '<button class="btn btn-blue btn-sm" data-o="'+escHtml(m.osnum)+'" data-n="'+nEnc+'" onclick="openPrisEdit(this.dataset.o,decodeURIComponent(this.dataset.n))" title="Přidat / upravit platbu">+ Platba</button>'+
       '</div>'+
     '</div>'+
     '<div class="pd-summary"><div><span>Celkem '+rok+'</span><b>'+fmtKc(celkem)+'</b></div><div><span>Zaplaceno měsíců '+rok+'</span><b>'+paid+' / 12</b></div>'+
@@ -3968,7 +3917,7 @@ function generatePotvrzeniPDF(m, rok, celkem){
   var castkaText = celkem.toLocaleString("cs-CZ")+'.00 Kč';
   
   var html = '<!DOCTYPE html><html><head><meta charset="UTF-8">'+
-    '<title>Potvrzení - '+m.prijmeni+' '+m.jmeno+'</title>'+
+    '<title>Potvrzení - '+escHtml(m.prijmeni)+' '+escHtml(m.jmeno)+'</title>'+
     '<style>'+
     'body{font-family:Arial,sans-serif;font-size:13px;margin:0;padding:40px;color:#222;line-height:1.5;}'+
     'h3{text-align:center;color:#087cf4;font-size:18px;margin:0 0 6px 0;letter-spacing:0.5px;}'+
@@ -4010,9 +3959,9 @@ function generatePotvrzeniPDF(m, rok, celkem){
     '</div></div>'+
     
     // Udaje clena
-    '<div class="field-row"><span class="field-label">Pan(í):</span><span class="field-value bold">'+jmenoPrijmeni+'</span></div>'+
+    '<div class="field-row"><span class="field-label">Pan(í):</span><span class="field-value bold">'+escHtml(jmenoPrijmeni)+'</span></div>'+
     '<div class="field-row"><span class="field-label">Narozen(a):</span><span class="field-value"></span></div>'+
-    '<div class="field-row"><span class="field-label">Trvalý pobyt:</span><span class="field-value">'+adresa+'</span></div>'+
+    '<div class="field-row"><span class="field-label">Trvalý pobyt:</span><span class="field-value">'+escHtml(adresa)+'</span></div>'+
     '<div class="field-row"><span class="field-label">Zaplatil(a) v roce:</span><span class="field-value bold">'+rok+'</span></div>'+
     '<div class="field-row"><span class="field-label">Částku:</span><span class="field-value bold">'+castkaText+' jako členské příspěvky naší organizaci</span></div>'+
     
@@ -4201,10 +4150,10 @@ function nahrajPrilohy(files, prefix){
 // Fotka nebo sken se pošle přes serverovou funkci Claudovi (Anthropic), který údaje vyčte.
 // Nic se neukládá - údaje se jen předvyplní do formuláře a člověk je před přidáním zkontroluje.
 
-function nactiSkript(url, globalni){
+function nactiSkript(url, globalni, otisk){
   return new Promise(function(ok, chyba){
     if(window[globalni]) return ok(window[globalni]);
-    var s=document.createElement("script"); s.src=url;
+    var s=document.createElement("script"); s.src=url; if(otisk){ s.integrity=otisk; s.crossOrigin="anonymous"; }
     s.onload=function(){ ok(window[globalni]); };
     s.onerror=function(){ chyba(new Error("Potřebnou knihovnu se nepodařilo načíst.")); };
     document.head.appendChild(s);
@@ -4212,7 +4161,7 @@ function nactiSkript(url, globalni){
 }
 var PDFJS_URL="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/";
 function nactiPdfJs(){
-  return nactiSkript(PDFJS_URL+"pdf.min.js","pdfjsLib").then(function(p){ p.GlobalWorkerOptions.workerSrc=PDFJS_URL+"pdf.worker.min.js"; return p; });
+  return nactiSkript(PDFJS_URL+"pdf.min.js","pdfjsLib","sha384-/1qUCSGwTur9vjf/z9lmu/eCUYbpOTgSjmpbMQZ1/CtX2v/WcAIKqRv+U1DUCG6e").then(function(p){ p.GlobalWorkerOptions.workerSrc=PDFJS_URL+"pdf.worker.min.js"; return p; });
 }
 
 function prihlaskaStav(html, druh){
@@ -4241,7 +4190,7 @@ function prihlaskaSoubor(ev){
 // Fotka -> JPEG (nejvýš 1600 px, správně otočený); iPhone HEIC se nejdřív převede
 function obrazekNaJpeg(f){
   var heic=/hei[cf]$/i.test(f.type) || /\.hei[cf]$/i.test(f.name);
-  var p = heic ? nactiSkript("https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js","heic2any")
+  var p = heic ? nactiSkript("https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js","heic2any","sha384-OTofQ0MEeiSgh62havBcemCIK0gqj809wX6UA0uPISNMRnR6NZyCdGzX3SbLrgwL")
                    .then(function(h){ return h({blob:f, toType:"image/jpeg", quality:0.9}); })
                    .then(function(b){ return Array.isArray(b)?b[0]:b; })
                : Promise.resolve(f);
@@ -4487,7 +4436,7 @@ function otevriKoncept(id){
     var k=Array.isArray(d) && d[0]; if(!k){ showError("Koncept nenalezen."); return; }
     konceptId=k.id;
     document.getElementById("email-sub").value=k.predmet||"";
-    document.getElementById("email-editor").innerHTML=k.html||"";
+    document.getElementById("email-editor").innerHTML=bezpecneHtml(k.html);
     emailAttachments=(k.prilohy||[]).map(function(a){ return {name:a.name, path:a.path, size:a.size||0}; });
     renderAttachments();
     var s=document.getElementById("email-typ");
@@ -4557,7 +4506,7 @@ function otevriVyberZHistorie(){
 // Text e-mailu bez podpisu: uložená zpráva = <div …>text</div> + podpis (podpis se při odeslání přidá znovu)
 function textZpravyBezPodpisu(z){
   if(z.html){
-    var box=document.createElement("div"); box.innerHTML=z.html;
+    var box=document.createElement("div"); box.innerHTML=bezpecneHtml(z.html);
     var prvni=box.firstElementChild;
     if(prvni && prvni.tagName==="DIV" && /font-family/i.test(prvni.getAttribute("style")||"")) return prvni.innerHTML;
   }
@@ -4968,7 +4917,7 @@ function renderStatistiky(){
   var maxN=oddArr.length?oddArr[0].n:1;
   document.getElementById("stat-odd").innerHTML=oddArr.map(function(o){
     var dTxt=o.d?'<span style="color:'+(o.d<0?'var(--red)':'var(--green-dk)')+'">'+(o.d>0?"+":"−")+Math.abs(o.d)+'</span>':'';
-    return '<div class="hb"><div class="hb-top"><span>'+o.k+'</span><b>'+o.n.toLocaleString("cs-CZ")+' '+dTxt+'</b></div><div class="hb-bar"><i style="width:'+Math.max(3,o.n/maxN*100)+'%"></i></div></div>';
+    return '<div class="hb"><div class="hb-top"><span>'+escHtml(o.k)+'</span><b>'+o.n.toLocaleString("cs-CZ")+' '+dTxt+'</b></div><div class="hb-bar"><i style="width:'+Math.max(3,o.n/maxN*100)+'%"></i></div></div>';
   }).join("")||'<div style="color:var(--text2);font-size:13px">Žádná data.</div>';
 
   // Graf
@@ -5049,9 +4998,9 @@ function exportMembersPDF(){
   }).sort(function(a,b){ return a.prijmeni.localeCompare(b.prijmeni,"cs")||a.jmeno.localeCompare(b.jmeno,"cs"); });
   var rows=filtered.map(function(m){
     return "<tr>"+
-      "<td style='padding:6px 8px;border:1px solid #ccc;font-size:12px;'><b>"+m.prijmeni+"</b></td>"+
-      "<td style='padding:6px 8px;border:1px solid #ccc;font-size:12px;'>"+m.jmeno+"</td>"+
-      "<td style='padding:6px 8px;border:1px solid #ccc;font-size:12px;'>"+(m.oddeleni||"")+"</td>"+
+      "<td style='padding:6px 8px;border:1px solid #ccc;font-size:12px;'><b>"+escHtml(m.prijmeni)+"</b></td>"+
+      "<td style='padding:6px 8px;border:1px solid #ccc;font-size:12px;'>"+escHtml(m.jmeno)+"</td>"+
+      "<td style='padding:6px 8px;border:1px solid #ccc;font-size:12px;'>"+escHtml(m.oddeleni)+"</td>"+
       "<td style='padding:6px 8px;border:1px solid #ccc;min-width:120px;'></td>"+
     "</tr>";
   }).join("");
@@ -5062,7 +5011,7 @@ function exportMembersPDF(){
     "<div style='display:flex;justify-content:space-between;margin-bottom:16px;'>"+
     "<div><b>Základní organizace OS KOVO Hyundai Czech</b><br><span style='font-size:13px;color:#666;'>Průmyslová zóna Nošovice 700/1, Nižní Lhoty 739 51</span></div>"+
     "<div style='font-size:13px;color:#666;text-align:right;'>Datum: "+new Date().toLocaleDateString("cs-CZ")+"<br>Počet: "+filtered.length+"</div></div>"+
-    "<h3 style='text-align:center;margin:0 0 12px;font-size:15px;'>SEZNAM ČLENŮ"+(typ?" — "+typ:"")+(odd?" — "+odd:"")+(skupina?" — "+skupina:"")+"</h3>"+
+    "<h3 style='text-align:center;margin:0 0 12px;font-size:15px;'>SEZNAM ČLENŮ"+(typ?" — "+escHtml(typ):"")+(odd?" — "+escHtml(odd):"")+(skupina?" — "+escHtml(skupina):"")+"</h3>"+
     "<table style='width:100%;border-collapse:collapse;'><thead><tr>"+
     "<th style='padding:6px 8px;border:1px solid #ccc;background:#1a2332;color:#fff;font-size:11px;text-align:left;'>Příjmení</th>"+
     "<th style='padding:6px 8px;border:1px solid #ccc;background:#1a2332;color:#fff;font-size:11px;text-align:left;'>Jméno</th>"+
@@ -5447,13 +5396,13 @@ function renderEditForm(m){
   var ODDELENI_OPTS=["","Stamping","Welding","Paint","Assembly","Quality Control","Quality Assurance","Maintenance","Production Control","Admin","není zaměstnanec HMMC"];
   var html=
     "<div style='display:grid;grid-template-columns:1fr 1fr;gap:12px;'>"+
-    "<div><label class='lbl'>Jméno</label><input class='finp' id='e-jmeno' value='"+( m.jmeno||"")+"'/></div>"+
-    "<div><label class='lbl'>Příjmení</label><input class='finp' id='e-prijmeni' value='"+( m.prijmeni||"")+"'/></div>"+
-    "<div><label class='lbl'>za svobodna</label><input class='finp' id='e-za-svobodna' value='"+( m.za_svobodna||"")+"'/></div>"+
-    "<div><label class='lbl'>E-mail</label><input class='finp' id='e-email' type='email' value='"+( m.email||"")+"'/></div>"+
-    "<div><label class='lbl'>Telefon</label><input class='finp' id='e-telefon' value='"+(m.telefon||"+420")+"'/></div>"+
-    "<div style='grid-column:1/-1'><label class='lbl'>Adresa</label><input class='finp' id='e-adresa' value='"+( m.adresa||"")+"'/></div>"+
-    "<div><label class='lbl'>Osobní číslo</label><input class='finp' id='e-osnum' value='"+( m.osnum||"")+"'/></div>"+
+    "<div><label class='lbl'>Jméno</label><input class='finp' id='e-jmeno' value='"+escHtml(m.jmeno)+"'/></div>"+
+    "<div><label class='lbl'>Příjmení</label><input class='finp' id='e-prijmeni' value='"+escHtml(m.prijmeni)+"'/></div>"+
+    "<div><label class='lbl'>za svobodna</label><input class='finp' id='e-za-svobodna' value='"+escHtml(m.za_svobodna)+"'/></div>"+
+    "<div><label class='lbl'>E-mail</label><input class='finp' id='e-email' type='email' value='"+escHtml(m.email)+"'/></div>"+
+    "<div><label class='lbl'>Telefon</label><input class='finp' id='e-telefon' value='"+escHtml(m.telefon||"+420")+"'/></div>"+
+    "<div style='grid-column:1/-1'><label class='lbl'>Adresa</label><input class='finp' id='e-adresa' value='"+escHtml(m.adresa)+"'/></div>"+
+    "<div><label class='lbl'>Osobní číslo</label><input class='finp' id='e-osnum' value='"+escHtml(m.osnum)+"'/></div>"+
     "<div><label class='lbl'>Datum vstupu</label><input class='finp' id='e-vstup' value='"+formatDateInput(m.datumVstupu)+"' readonly onclick='dpOpen(this)' style='cursor:pointer' data-iso-value='"+( m.datumVstupu||"")+"'/></div>"+
     "<div><label class='lbl'>Typ členství</label><select class='finp' id='e-typ'>"+
       ["Řádný člen","Tajný člen","Mateřská"].map(function(t){ return "<option value=\""+t+"\""+(m.typ===t?" selected":"")+">"+typLabel(t)+"</option>"; }).join("")+
@@ -5461,7 +5410,7 @@ function renderEditForm(m){
     "<div><label class='lbl'>Hala</label><select class='finp' id='e-oddeleni'>"+
       ODDELENI_OPTS.map(function(o){ return "<option value='"+o+"'"+(m.oddeleni===o?" selected":"")+">"+( o||"— Vyberte —")+"</option>"; }).join("")+
     "</select></div>"+
-    "<div><label class='lbl'>Linka</label><input class='finp' id='e-linka' value='"+( m.linka||"")+"'/></div>"+
+    "<div><label class='lbl'>Linka</label><input class='finp' id='e-linka' value='"+escHtml(m.linka)+"'/></div>"+
     "<div><label class='lbl'>Směna</label><select class='finp' id='e-smena'>"+
       SMENA_OPTS.map(function(s){ return "<option value='"+s+"'"+(m.smena===s?" selected":"")+">"+( s||"— Vyberte —")+"</option>"; }).join("")+
     "</select></div>"+
@@ -5471,7 +5420,7 @@ function renderEditForm(m){
     "<div><label class='lbl'>Odbory</label><select class='finp' id='e-skupina'>"+
       SKUPINA_OPTS.map(function(s){ return "<option value='"+s+"'"+(m.skupina===s?" selected":"")+">"+( s||"— Není ve skupině —")+"</option>"; }).join("")+
     "</select></div>"+
-    "<div style='grid-column:1/-1'><label class='lbl'>Poznámky</label><textarea class='finp' id='e-poznamky' rows='3' style='resize:vertical;'>"+( m.poznamky||"")+"</textarea></div>"+
+    "<div style='grid-column:1/-1'><label class='lbl'>Poznámky</label><textarea class='finp' id='e-poznamky' rows='3' style='resize:vertical;'>"+escHtml(m.poznamky)+"</textarea></div>"+
     "</div>";
   var container=document.getElementById("edit-form-container");
   if(container) container.innerHTML=html;
@@ -6197,8 +6146,8 @@ function showDuplicatesTable(duplicates, mesicName, rok){
   duplicates.forEach(function(d){
     var m = membersMap[d.osnum]||{jmeno:"", prijmeni:""};
     rows += "<tr>";
-    rows += "<td style='padding:8px 12px;border-bottom:1px solid var(--border);font-weight:600;'>"+d.osnum+"</td>";
-    rows += "<td style='padding:8px 12px;border-bottom:1px solid var(--border);'>"+m.prijmeni+" "+m.jmeno+"</td>";
+    rows += "<td style='padding:8px 12px;border-bottom:1px solid var(--border);font-weight:600;'>"+escHtml(d.osnum)+"</td>";
+    rows += "<td style='padding:8px 12px;border-bottom:1px solid var(--border);'>"+escHtml(m.prijmeni)+" "+escHtml(m.jmeno)+"</td>";
     rows += "<td style='padding:8px 12px;border-bottom:1px solid var(--border);color:#087cf4;font-weight:700;'>"+d.castka_stara+" Kč</td>";
     rows += "<td style='padding:8px 12px;border-bottom:1px solid var(--border);color:var(--text2);'>"+d.castka_nova+" Kč</td>";
     rows += "</tr>";
